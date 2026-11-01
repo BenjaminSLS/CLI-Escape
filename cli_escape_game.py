@@ -8,11 +8,11 @@ import os
 import sys
 
 # A clear terminal helper.
-def clear_screen():
+def clear_screen() -> None:
     os.system("cls" if os.name == "nt" else "clear")
 
 # Process user inputs.
-def user_prompt(response):
+def user_prompt(response: str) -> str:
     answer = input(response).strip().lower()
 
     # Check if the input is 'exit'.
@@ -23,7 +23,7 @@ def user_prompt(response):
     return answer
 
 # CLI-Escape Main()
-def main(locations, dialog_options, keys):
+def main(locations: dict, dialog_options: dict, keys: dict) -> None:
     # Simplify the references to the locations module.
     rooms = locations.location_text()
     room_images = locations.location_images()
