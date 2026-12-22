@@ -11,16 +11,18 @@
 
 ## Features
 
-1. The `subprocess` and `sys` modules are used to give the player an improved experience by clearing all previous actions from the screen and allowing a smooth exit midway through the game.
+1. The `subprocess`, `sys`, and `platform` modules are used to give the player an improved experience by clearing all previous actions from the screen and allowing a smooth exit midway through the game.
 
-2. Specific parts of the code have been moved into their own modules located at ./gameplay_elements/ to provide a cleaner and more readable project for anyone who wants to look through the code.
+2. The `timer` module is used to pause the game momentarily at times.
+
+3. Everything is built to be descriptive so anyone can look at the code and have an, at least, basic understanding of its functionality.  The rooms and everything related to them are held within the `room_values.py` file.
 
 ## The Stack
 
 | Category | Details |
 | --- | --- |
 | Language | Python 3 |
-| Standard Libraries | `os`, `sys`, `platform` |
+| Standard Libraries | `os`, `sys`, `platform`, `timer` |
 | Architecture | Modular packages under ./gameplay_elements/ |
 | Interface | Terminal / command-line (Unix-like) |
 | Tooling | Git, any Python-capable IDE (e.g. VSCodium) |
@@ -36,9 +38,11 @@
 
 ## Prerequisites
 
-1. This application can only be run if you have Python installed or run it through the IDE of your choice.
+This application can only be run if you have Python installed on your computer and/or run it through the IDE of your choice.
 
-2. Everything is intended to be run on a Unix or Unix-like system but more concrete Windows support is coming.  Everything will work if you are on MacOS, Linux, the BSD of your choice, or running through Windows Subsystem for Linux.
+# Caveat
+
+This application is meant to be usable on both Unix/Unix-like operating systems as well as Windows, however everything is built and tested on a Unix-like operating system.
 
 ### Applications and Software
 
@@ -83,16 +87,10 @@ python3 castle_escape.py
 
 ## What I Learned
 
-- **Modular design:** splitting game logic into separate modules under
-  `room_values.py` taught me to separate concerns and keep files readable.
-- **Standard library fluency:** used `subprocess`, `system`, and `sys` to clear the terminal and
-  handle clean mid-game exits without external dependencies.
-- **Robust input handling:** made commands case-insensitive and accepted both
-  numbers and names for navigation, improving usability.
-- **Cross-platform awareness:** targeting Unix-like systems (Linux, macOS, BSD,
-  WSL) and planning concrete Windows support.
-- **Documentation and version control:** wrote user-facing install/play
-  instructions and tracked the project with Git.
+- **Modular design:** splitting game logic into separate modules under `room_values.py` taught me to separate concerns and keep files readable.
+- **Standard library fluency:** used `subprocess`, `system`, `timer`, and `sys` to clear the terminal and handle clean mid-game exits without external dependencies.
+- **Robust input handling:** made commands case-insensitive and accepted both numbers and names for navigation, improving usability.
+- **Documentation and version control:** wrote user-facing install/play instructions and tracked the project with Git.
 
 ## License
 
