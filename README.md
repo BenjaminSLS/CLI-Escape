@@ -40,7 +40,7 @@
 
 This application can only be run if you have Python installed on your computer and/or run it through the IDE of your choice.
 
-# Caveat
+### Caveat
 
 This application is meant to be usable on both Unix/Unix-like operating systems as well as Windows, however everything is built and tested on a Unix-like operating system.
 
