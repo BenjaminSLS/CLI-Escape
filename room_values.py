@@ -1,3 +1,4 @@
+"""Every room, its exits and their requirements."""
 castle_rooms = {
     'bedroom': {'window': None, 'hall': 'copper'},
     'window': {'bedroom': None},
@@ -14,14 +15,14 @@ castle_rooms = {
     'gate': {},
 }
 
-# Room a key is FOUND in -> the key.
+"""The location of every key and its location."""
 keys = {
     'window': 'copper',
     'office': 'silver',
     'counter': 'gold',
 }
 
-# A string, or a tuple/list of strings, per room.
+"""All available dialog and the room it takes place in."""
 dialog = {
     'bedroom': ('What is going on here?', 'It seems so weird.'),
     'entry': 'Everything seems weird.',
@@ -30,4 +31,5 @@ dialog = {
     'cabinent': 'Mom!',
 }
 
+"""The rooms which the player escapes through."""
 escape_rooms = {'gate', 'cabinent'}

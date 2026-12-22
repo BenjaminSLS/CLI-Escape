@@ -2,7 +2,7 @@
 from room_values import castle_rooms, keys, dialog, escape_rooms
 
 """Import python functions."""
-import sys, subprocess, platform
+import sys, subprocess, platform, time
 
 def clear_screen() -> None:
     """Clear the terminal based on the player's system."""
@@ -34,6 +34,15 @@ def play_dialog(lines) -> None:
     for line in lines:
         player_input(line, "Continue?")
         clear_screen()
+
+
+def waiting():
+    loading_icons = ["|", "/", "\u2013", "\\"]
+
+    for i in loading_icons * 2:
+        sys.stdout.write(f"\r\033[K[{i}]")
+        sys.stdout.flush()
+        time.sleep(1)
 
 
 class Player_Data:
@@ -137,15 +146,14 @@ def main(location_text: dict, keys: dict, dialog: dict, escape_rooms) -> None:
             clear_screen()
 
             if current_location == "cabinent":
-                print(
-                    "You have completed the game with everything you need!",
+                player_input(
+                    "You have completed the game with everything you need!\n",
                     "Continue?"
                 )
             else:
-                print(
-                    "You have completed the game, but have you forgotten something?",
-                    "Continue?"
-                )
+                print("You have completed the game, but have you forgotten something?")
+                waiting()
+                clear_screen()
 
             return None
 
@@ -183,12 +191,14 @@ if __name__ == "__main__":
 
             play_count += 1
 
-            if play_count > 0:
-                print(f"You played Castle Escape {play_count} times!")
-
-            exit_choice = input("\nDo you want to play again? [y] [N]: ").lower().strip()
+            exit_choice = player_input(
+                f"You played Castle Escape {play_count} times!",
+                "Play again? [y/N]"
+            ).lower().strip()
 
             if exit_choice != "y":
+                clear_screen()
+                print("Thank you for playing my command line interface escape game!")
                 break
 
     except (SystemExit, KeyboardInterrupt):
