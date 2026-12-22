@@ -1,22 +1,17 @@
 <div align="center">
 
-# CLI-Escape - Escape Python's Grasp
+# Castle Escape - Escape Python's Grasp
 
 ![Python](https://img.shields.io/badge/Python-3-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green)
 
 *A command-line, interface-based escape game built with [Python](https://www.python.org/).*
 
-## Gameplay Example
-
-![Gameplay Screenshot 1](./images/image_01.png)
-![Gameplay Screenshot 2](./images/image_02.png)
-
 </div>
 
 ## Features
 
-1. The `os` and `sys` modules are used to give the player an improved experience by clearing all previous actions from the screen and allowing a smooth exit midway through the game.
+1. The `subprocess` and `sys` modules are used to give the player an improved experience by clearing all previous actions from the screen and allowing a smooth exit midway through the game.
 
 2. Specific parts of the code have been moved into their own modules located at ./gameplay_elements/ to provide a cleaner and more readable project for anyone who wants to look through the code.
 
@@ -25,7 +20,7 @@
 | Category | Details |
 | --- | --- |
 | Language | Python 3 |
-| Standard Library | `os`, `sys` |
+| Standard Libraries | `os`, `sys`, `platform` |
 | Architecture | Modular packages under ./gameplay_elements/ |
 | Interface | Terminal / command-line (Unix-like) |
 | Tooling | Git, any Python-capable IDE (e.g. VSCodium) |
@@ -34,14 +29,8 @@
 ## Project Structure
 
 ```text
-├── cli_escape_game.py       # Entry point; imports all necessary modules
-├── gameplay_elements/       # Gameplay module directory
-│   ├── dialog_options.py    # Dialogue available and already played
-│   ├── keys.py              # Keys and where they reside
-│   └── locations.py         # All accessible locations
-├── images/
-│   ├── image_01.png         # Gameplay example 1
-│   └── image_02.png         # Gameplay example 2
+├── castle_escape.py   # Entry point; imports all necessary modules.
+├── room_values.py     # All available information relating to each room.
 └── LICENSE
 ```
 
@@ -79,7 +68,7 @@ The repository can be downloaded manually and be placed in any directory of your
 ```bash
 cd ~/Code/escape/
 
-python3 cli_escape_game.py
+python3 castle_escape.py
 ```
 
 ### Play the Game
@@ -95,8 +84,8 @@ python3 cli_escape_game.py
 ## What I Learned
 
 - **Modular design:** splitting game logic into separate modules under
-  `./gameplay_elements/` taught me to separate concerns and keep files readable.
-- **Standard library fluency:** used `os` and `sys` to clear the terminal and
+  `room_values.py` taught me to separate concerns and keep files readable.
+- **Standard library fluency:** used `subprocess`, `system`, and `sys` to clear the terminal and
   handle clean mid-game exits without external dependencies.
 - **Robust input handling:** made commands case-insensitive and accepted both
   numbers and names for navigation, improving usability.
